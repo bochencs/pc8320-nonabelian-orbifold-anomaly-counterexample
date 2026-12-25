@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this formal proof and verification artifact, please cite it as below."
+title: "Torus-Sector Cancellation Does Not Rule Out Non-Abelian Orbifold Anomalies: An Admissible Dicyclic Toroidal Counterexample"
+authors:
+  - family-names: "Chen"
+    given-names: "Bo"
+    affiliation: "University of Hong Kong"
+date-released: "2026-12-26"
+type: software
+license: MIT
+keywords:
+  - "asymmetric orbifolds"
+  - "spin bordism"
+  - "global anomalies"
+  - "worldsheet modular invariance"
+  - "formal verification"
+  - "Lean 4"
