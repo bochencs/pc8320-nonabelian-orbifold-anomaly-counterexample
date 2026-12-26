@@ -146,6 +146,10 @@ The omitted cross term $B(2b,\mathbf1)$ is even. Each $J$ has even
 size, so $\langle a,b\rangle\equiv |J|/2\equiv\binom{|J|}{2}\pmod 2$.
 The sign is positive, as is $(-1)^{d_A(\mathbf1)}$ by the table.
 This proves compatibility with the vertex cocycles on both cosets.
+For example the right root $(0_L,e_3-e_4)$ is fixed by $s$, since the
+right action is minus the transposition. The inversion of the two
+nonzero entries gives sign $-1$ in (3). As on the fixed $A_1$ root,
+rephasing the vertex cannot change this sign.
 
 On the temporary generators the dicyclic relations follow directly
 from the signed substitutions. On $H$, iteration of (2) gives the
@@ -229,9 +233,26 @@ sign on the half-integral coset. The kernel element $-1$ of one
 $\mathrm{Spin}(8)\to SO(8)$ acts by just that sign, trivially on the
 vacuum and vector modules and negatively on both spinor modules.
 Changing the lift of either generator by this central sign preserves
-all three dicyclic relations. Thus (2) itself factors through genuine
-spin lifts of (4). There is no independent unidentified action on the
-glued sectors.
+all three dicyclic relations.
+
+One can fix this sign explicitly. Take $\gamma_i=i(c_i^\dagger-c_i)$
+for modes ordered as in Section 2. The all-positive Ramond weight $a$
+has all eight modes occupied. On this state $H$, the operator $Z^m$
+for $m_i\in\{0,-1\}$ of even sum acts by the product of annihilators
+in increasing order over the negative coordinates. Thus the ratio
+of the two-sided Clifford action on $H$ to $Z^bH$ in (2) is
+$$
+ (-i)^{|J|}\Big(\prod_{i\in J} t_i\Big)
+ \operatorname{sgn}\big(\text{sorting }\sigma(J)\big),
+$$
+with $J$ in increasing source order across the two blocks. The
+three factors come from the annihilators, their signed permutation,
+and restoring their order. The filled state's determinant factor
+is one on each side. This gives $-1$ for $r$ and $+1$ for $s$.
+Accordingly we multiply the left enhanced $R$ by the kernel element
+$-1$ and keep all other generators unchanged. This applies the
+character $(-1)^x$ to that spin lift and realizes (2) exactly.
+There is no independent unidentified action on the glued sectors.
 
 ## 4. Supercharges and level matching
 
@@ -256,8 +277,8 @@ $S_3$. The real orthogonal identifications can be made orientation
 preserving using a fixed line on each side. Neither image contains
 $-I_4$. The two kernels are $\langle r^4\rangle$ and
 $\langle r^3\rangle$ respectively and intersect trivially.
-Thus the combined action is faithful and the required spin extensions
-split. Only the combined action is faithful. The Cartan Heisenberg currents
+Thus only the combined action is faithful, and the required spin
+extensions split. The Cartan Heisenberg currents
 and their physical fermion partners transform by the same point matrices.
 Consequently the left and right worldsheet supercurrents are preserved.
 
@@ -290,6 +311,23 @@ have conformal weight $1/2$ modulo integers on either side. The
 untwisted left-right difference is integral. The base and $A_1$
 bosonic actions are null shifts up to conjugacy, and hence add zero.
 
+For clarity, the four complex light-cone fermions include one
+untwisted plane. In the order $0,\mathrm v,\mathrm s,\mathrm c$ of
+the four $D_4$ weight cosets, Poisson summation gives the matrix
+$$
+ \tfrac12\begin{pmatrix}
+ 1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+ \end{pmatrix}.
+$$
+The two chiral GSO combinations $\mathrm v-\mathrm s$ and
+$\mathrm v-\mathrm c$ are eigenvectors of eigenvalue one.
+Insertion of a temporal Cartan character produces a common spatial
+charge shift on transforming the lattice sums. Keeping independent
+Cartan variables distinguishes the weights even if the unrefined
+supertrace vanishes. Each of the three selected unshifted cosets
+has squared norm one modulo two. Since $Nv$ belongs to the root
+lattice, its pairing with every unshifted weight is integral.
+
 For a nonidentity image of order $n$ on the indicated side, the table
 gives the squared angle norms of the eight enhanced real fermions
 representing $D_4$ and the six physical RNS fermions. The identity vector image
@@ -316,9 +354,8 @@ for the latter to give the order-three spin lift. Orientations do not
 affect the norms. Shifting an angle by an integer to select another
 allowed lift changes $N\|v\|^2/2$ by an integer for even $N$.
 For odd $N$ the order condition fixes the lift modulo root shifts.
-If one of the central choices in Section 3 changes an order-three
-right image by a sign, its preimage in $G$ has even order and the
-same congruence at $N$ applies. In particular the order-three subgroup
+In particular the left adjustment $(-1)^x$ in Section 3 is trivial
+on all odd-order elements, and the order-three subgroup
 $\langle r^4\rangle$ is unaffected.
 
 Since the full order $N$ is a multiple of the indicated vector orders,
@@ -345,8 +382,18 @@ and $\Omega_3^{\rm Spin}(\mathrm{pt})=0$. The same argument applies to
 a product of these groups. Projecting on the GSO sectors preserves
 the physical bilinear currents and their level. The physical spin lifts
 commute with the projection, and the same connected-group argument
-excludes an extra flat term after projection. Thus one may compute the finite-group
-anomaly by pulling back these level-one classes **along the actual
+excludes an extra flat term after projection. Even keeping the GSO
+parity background, the smash product of this 3-connected classifying
+space with a connected parity classifying space has no cells below
+dimension five except the basepoint, in suitable CW models. Its
+reduced spin bordism in degree three therefore vanishes. There is
+no mixed flat contribution of this kind. The computation uses
+current symmetries of the matter factors before restriction to the
+finite group. Only that subgroup must preserve the supercurrent.
+The ghosts have trivial $G$ action.
+
+Thus one may compute the finite-group anomaly by pulling back these
+level-one classes **along the actual
 spin homomorphisms**. This also explains why the sign is the same
 for $D_4$ and the physical fermions of the same chirality. Their
 chiral current levels add. One may equivalently compute the physical
@@ -360,8 +407,15 @@ concerns the physical six-vector and spinor descriptions only. The
 eight real components in (4) account separately for the $D_4$ bosons.
 
 Equivalently, after subtracting the purely gravitational term,
-evaluate each real representation $V$ by half the dimension-reduced
-complex Dirac eta invariant of $V_{\mathbb C}$. The APS index formula
+write $\bar\eta(D)=(\eta_{\rm spectral}(D)+\dim\ker D)/2$ for the
+reduced APS eta invariant. Evaluate a real representation $V$ by
+$$
+ A(V)=\tfrac12\big(\bar\eta(D_{V_{\mathbb C}})
+                    -\dim_{\mathbb R}(V)\bar\eta(D)\big)
+       \quad\bmod 1 .
+$$
+The outer factor of one half implements the real-fermion normalization.
+The APS index formula
 gives this prescription because $\mathrm{ch}_2(V_{\mathbb C})=p_1(V)$
 and the index coupled to a real bundle in dimension four is even by
 quaternionic symmetry, including the APS boundary condition. These
@@ -519,6 +573,21 @@ $$
 $$
 The middle equality follows by integration over the seam, or the
 module property of the connecting map and restriction to the fiber.
+An independent check uses the torsion linking form. The monodromy
+on homology gives $\operatorname{Tor}H_1(M_\varphi;\mathbb Z)$
+generated by $a_1,a_2$, each of order two. A cylinder swept by $b_2$
+has boundary homologous to $\pm2a_1$ in the starting fiber. Correct
+that boundary by a two-chain in the same fiber. Intersection with
+$a_j$ in another fiber gives $\pm b_2\cdot a_j$. Using also the cylinder
+of $b_1$, the linking matrix modulo integers is
+$$
+ \begin{pmatrix}0&1/2\\1/2&0\end{pmatrix}.
+$$
+Lifting $y$ to an integral cochain and evaluating half its coboundary
+on a chain bounding a multiple of a torsion cycle $t$ gives
+$\operatorname{link}(\mathrm{PD}(\beta y),t)=y(t)/2\bmod1$.
+Hence $\mathrm{PD}(\beta y)=a_1$, and $x(a_1)=1$ confirms the pairing.
+
 The full mapping-torus phase is $-1$. This conclusion concerns the
 anomaly line. It does not assert a nonzero genus-two vacuum amplitude
 or a sign change of the revised base-circle theta series.
@@ -535,8 +604,8 @@ based solely on the old circle partition function should be omitted.
 
 ## References
 
-1. Bernardo Fraiman, Valentina Larotonda, and Michele Tartaglia, *Non-abelian asymmetric orbifolds with vanishing one-loop vacuum energy*, arXiv:2607.15349 (2026), https://arxiv.org/abs/2607.15349
-2. Valentina Larotonda, Miguel Montero, and Michele Tartaglia, *Asymmetric orbifolds with vanishing one-loop vacuum energy*, arXiv:2602.07113 (2026), https://arxiv.org/abs/2602.07113
-3. Michele Tartaglia, *Modular invariance and Dai–Freed anomalies of Type II asymmetric orbifolds*, arXiv:2612.19257 (2026), https://arxiv.org/abs/2612.19257
-4. Xianzhe Dai and Daniel S. Freed, *$\eta$-invariants and determinant lines*, J. Math. Phys. 35(10), 5155–5194 (1994).
+1. Bernardo Fraiman, Vittorio Larotonda, and Michelangelo Tartaglia, *Non-abelian asymmetric orbifolds with vanishing one-loop vacuum energy*, arXiv:2607.15349 (2026), https://arxiv.org/abs/2607.15349
+2. Vittorio Larotonda, Miguel Montero, and Michelangelo Tartaglia, *Asymmetric orbifolds with vanishing one-loop vacuum energy*, arXiv:2602.07113 (2026), https://arxiv.org/abs/2602.07113
+3. Michelangelo Tartaglia, *Modular invariance and Dai–Freed anomalies of Type II asymmetric orbifolds*, arXiv:2612.19257 (2026), https://arxiv.org/abs/2612.19257
+4. Xianzhe Dai and Daniel S. Freed, *$\eta$-invariants and determinant lines*, J. Math. Phys. 35(10), 5155–5194 (1994), DOI: 10.1063/1.530747
 5. Peter B. Gilkey, *The eta invariant and secondary characteristic classes of locally flat bundles*, Teubner-Texte zur Mathematik 70, 49–87 (1984).
