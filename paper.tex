@@ -1,381 +1,147 @@
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=-1
-\documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
-
-\setlength{\textwidth}{6.3in}
-\setlength{\oddsidemargin}{0.1in}
-\setlength{\evensidemargin}{0.1in}
-\setlength{\topmargin}{-0.35in}
-\setlength{\textheight}{8.7in}
-\emergencystretch=1.5em
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=black,
-  citecolor=black,
-  urlcolor=black,
-  pdftitle={Torus-Sector Cancellation Does Not Rule Out Non-Abelian Orbifold Anomalies: An Admissible Dicyclic Toroidal Counterexample},
-  pdfauthor={Bo Chen}
-}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Torus-Sector Cancellation Does Not Rule Out Non-Abelian Orbifold Anomalies:\\
-An Admissible Dicyclic Toroidal Counterexample}
-\author{Bo Chen\\University of Hong Kong}
-\date{}
+\title{An Explicit $\mathrm{Dic}_{24}$ Toroidal Orbifold Lift with Nonzero Pure-$G$ Worldsheet Anomaly (PC-8320, Revision 1)}
+\author{Bo Chen\\ \small University of Hong Kong}
+\date{December 26, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We resolve negatively the question of whether sectorwise supercharge preservation, global supersymmetry breaking, split spin-lift compatibility, and ordinary cyclic level matching force the remaining pure-$G$ worldsheet anomaly in $\mathrm{Hom}(\Omega_3^{\mathrm{Spin}}(BG), U(1))$ to vanish for general four-dimensional Type~II asymmetric non-Abelian toroidal orbifolds. First, we prove that for shift-free pure-twist actions lifting to $SU(4)_L \times SU(4)_R$, the pure-$G$ worldsheet anomaly vanishes identically on $\Omega_3^{\mathrm{Spin}}(BG)$ by $\Omega_3^{\mathrm{Spin}}(BSU(4)) = 0$, the rank-4 exterior-square Chern-character identity $\mathrm{ch}_2(\Lambda^2 E) = 2\,\mathrm{ch}_2(E)$, and Kramers doubling on real $SO(6)$ bundles. Second, for general toroidal actions including momentum and winding shifts on the even unimodular $(6, 6)$ Narain lattice, we construct an explicit admissible model with the dicyclic group $G = \mathrm{Dic}_{24}$ of order $24$ acting on $\Gamma^{6,6} = I\!I_{1,1} \oplus \Gamma^{5,5}(\Lambda_R(A_1) \oplus \Lambda_R(D_4))$. Every commuting pair fixes a common supercharge and yields zero one-loop torus partition function, the full group breaks all spacetime supersymmetry without twisted-sector gravitini, both spin-lift extensions split, and every cyclic subgroup passes ordinary level matching with trivial cyclic anomaly. Yet on the closed spin spherical space form $X_{Q_8} = S^3 / Q_8$ and on an explicit genus-2 Riemann-surface mapping torus, the pure-$G$ worldsheet anomaly phase equals $-1 \neq +1$. All algebraic, lattice, representation-theoretic, and cohomological claims are machine-verified in Lean~4.35.0 and cross-checked by an independent pure-Python verifier.
+We resolve PC-8320 in the negative (\textbf{Answer: No}): torus-sector cancellation and cyclic level matching do not rule out pure-$G$ non-Abelian worldsheet anomalies. Using the $\mathrm{Dic}_{24}$ supercharge representation of Fraiman, Larotonda, and Tartaglia (\texttt{arXiv:2607.15349}, \S5), we construct an explicit non-projective vertex-operator lift on the entire even unimodular $(6,6)$ Narain lattice $T^1 \times A_1 \times D_4$, replacing the former two independent base-circle shifts with a single null half-shift of zero anomaly and withdrawing the former shift-free cancellation claim. We verify all dicyclic relations on every lattice sector (including both spinor cosets of $D_4$ and the $-1$ sign on the fixed left $A_1$ root), identify the enhanced $\mathrm{Spin}(8)_L \times \mathrm{Spin}(8)_R$ current-algebra lift, recheck all $24$ cyclic level-matching conditions using the actual current-algebra angles, and compute the total anomaly phase on $X = S^3/Q_8$ including all bosonic lattice factors and RNS fermions: $(-13/8 - 7/8) - (-1 - 1) = -1/2 \pmod 1$, giving phase $-1$. Sylow restriction identifies the total anomaly class as $\Phi = \tfrac{1}{2} x \smile y^2 \in H^3(\mathrm{Dic}_{24}; \mathbb{R}/\mathbb{Z})$, whose pairing on an explicit genus-2 mapping torus equals $-1$.
 \end{abstract}
 
-\section{Introduction and Main Result}
+\section{Scope, Group, and Lattice Decomposition}
 
-Non-Abelian asymmetric orbifolds provide a systematic mechanism for constructing four-dimensional Type~II string compactifications in which spacetime supersymmetry is broken globally while every one-loop torus sector preserves a local subset of supercharges and therefore contributes zero to the one-loop cosmological constant~\cite{Fraiman2026NonAbelian,Larotonda2026Abelian}. Given a finite non-Abelian group $G$ acting asymmetrically on a six-torus $T^6$, consistency of the worldsheet theory requires:
-\begin{enumerate}
-  \item an exact symmetry of the even self-dual signature-$(6, 6)$ momentum-winding Narain lattice $\Gamma^{6,6}$, combining left and right crystallographic rotations $(\theta_L(g), \theta_R(g)) \in SO(6)_L \times SO(6)_R$ with momentum-winding shifts $V(g) = (v_L(g), v_R(g))$;
-  \item compatible spin lifts $\rho_F = (\rho_F^L, \rho_F^R) : G \to \mathrm{Spin}(6)_L \times \mathrm{Spin}(6)_R \cong SU(4)_L \times SU(4)_R$ acting on the eight four-dimensional supercharges $(\mathbf{4}, \mathbf{1}) \oplus (\mathbf{1}, \mathbf{4})$ with vanishing mixed Gliozzi--Scherk--Olive (GSO) obstruction;
-  \item ordinary cyclic level matching on every cyclic subgroup $\langle g \rangle \le G$, which guarantees one-loop modular invariance in every commuting $(f, g)$ torus sector.
-\end{enumerate}
+Let $G = \mathrm{Dic}_{24} = \langle r, s \mid r^{12} = 1,\; s^2 = r^6,\; sr = r^{-1}s \rangle$. Every element writes uniquely as $g = r^u s^v$ ($0 \le u < 12$, $v \in \{0,1\}$), with homomorphisms $x(g) = u \bmod 2$ and $y(g) = v$ into $\mathbb{F}_2$. Take the decoupled product of a base circle $I\!I_{1,1}$, the diagonal $A_1$ lattice theory, and the diagonal $D_4$ lattice theory. For a root lattice $Q$, diagonal gluing means $p_L, p_R \in Q^*$ with $p_L - p_R \in Q$ and Lorentzian pairing right minus left. Since $p_L = p_R + q$ ($q \in Q$) and the gluing index over $Q \oplus Q$ is $|Q^*/Q|$, these three factors form an even unimodular $(6,6)$ Narain lattice.
 
-At higher genus, global worldsheet modular invariance across arbitrary spin Riemann surfaces equipped with flat $G$-bundles is governed by the Dai--Freed spin-bordism anomaly homomorphism~\cite{DaiFreed1994,Witten1985Global,FreedHopkins2021}
-\begin{equation}\label{eq:bordism-hom}
-  \exp\bigl(2\pi i\,\mathcal{A}[-]\bigr) \in \mathrm{Hom}\!\left(\Omega_3^{\mathrm{Spin}}(BG),\, U(1)\right).
-\end{equation}
-While ordinary cyclic level matching tests the restriction of~\eqref{eq:bordism-hom} to cyclic subgroups $\Omega_3^{\mathrm{Spin}}(B\langle g \rangle)$ via three-dimensional lens spaces, non-Abelian groups $G$ can carry spin-bordism classes---such as quaternionic spherical space forms $S^3 / Q_8$---that are invisible to all cyclic subgroup tests~\cite{Fraiman2026NonAbelian}. Fraiman, Larotonda, and Tartaglia~\cite{Fraiman2026NonAbelian} left open whether the sectorwise supercharge-preservation hypothesis (every commuting pair $(f, g) \in G^2$ fixes a common supercharge, while $G$ fixes none), combined with the spin-lift conditions and ordinary cyclic level matching, forces the pure-$G$ worldsheet anomaly~\eqref{eq:bordism-hom} to vanish for general admissible toroidal actions.
+This revision withdraws the shift-free cancellation claim (former Theorem~1), the former two independent base-circle half-shifts (which would add $1/2$ on $S^3/Q_8$ and cancel the $T^5$ contribution), the former base-circle genus-2 partition-function argument, and the unrequired twisted-gravitino spectrum claim.
 
-In this paper we resolve this question in the negative and establish an exact dichotomy between shift-free point-group actions and general toroidal space-group actions:
+\section{The Base Circle and the $A_1$ Lift}
+
+On either circle factor use $(p_L, p_R) = ((m-w)/\sqrt{2}, (m+w)/\sqrt{2})$ and vertex cocycle $\epsilon((m,w),(m',w')) = (-1)^{mw'}$.
 \begin{itemize}
-  \item \textbf{Universal cancellation for shift-free pure-twist actions (Theorem~\ref{thm:pure-twist}).} Whenever $G$ acts purely by point-group rotations ($V(g) = 0$) lifting to $SU(4)_L \times SU(4)_R$, the pure-$G$ worldsheet anomaly vanishes identically on $\Omega_3^{\mathrm{Spin}}(BG)$, as established for general pure point-group Type~II asymmetric orbifolds by Tartaglia~\cite{Tartaglia2026DaiFreed} (\S3.1). Theorem~\ref{thm:pure-twist} provides a self-contained rank-4 $SU(4) \to SO(6)$ proof paired with machine-verified Chern-root and Gilkey $\eta$-identities on $X_{Q_8} = S^3 / Q_8$.
-  \item \textbf{Admissible non-Abelian counterexample with momentum-winding shifts (Theorems~\ref{thm:lattice}--\ref{thm:anomaly}).} In contrast to the symmetric-twist $Q_8$ shift-anomaly example of Tartaglia~\cite{Tartaglia2026DaiFreed} (\S5), which preserves global spacetime supersymmetry, resolving the open problem of~\cite{Fraiman2026NonAbelian} requires combining sectorwise supercharge preservation across all commuting pairs with complete global supersymmetry breaking by $G$. For the dicyclic group $G = \mathrm{Dic}_{24}$ of order $24$ acting asymmetrically on $\Gamma^{6,6} = I\!I_{1,1} \oplus \Gamma^{5,5}(\Lambda_R(A_1) \oplus \Lambda_R(D_4))$ with decoupled half-lattice momentum and winding shifts on $I\!I_{1,1}$, all admissibility, spin-lift, sectorwise supercharge-cancellation, global supersymmetry-breaking, and cyclic level-matching conditions hold, yet the pure-$G$ anomaly evaluates to $-1 \neq +1$ on $X_{Q_8} = S^3 / Q_8 \in \Omega_3^{\mathrm{Spin}}(B\mathrm{Dic}_{24})$ and produces an explicit $(-1)$ modular transformation phase on a genus-2 worldsheet.
+\item \textbf{Base circle:} Assign the \emph{same} null half-shift to both generators, multiplying the vertex of weight $(m,w)$ by $(-1)^w$, i.e., $V(g) = ((x(g)+y(g)) \bmod 2) e_m / 2$. After T-duality this is an ordinary geometric translation, and since $\langle e_m, e_m \rangle = 0$ with no second shift, its pure-$G$ anomaly vanishes identically.
+\item \textbf{$A_1$ factor:} Set $r = 1$ and $s|m,w\rangle = (-1)^{mw}|-w,-m\rangle$. This fixes $p_L$, negates $p_R$, satisfies $s^2 = 1$ on every state, and matches the cocycle ratio $(-1)^{mw' + m'w}$. In particular, the fixed left root $(m,w) = (1,-1)$ carries sign $-1$.
 \end{itemize}
 
-\section{\texorpdfstring{Universal Pure-Twist Cancellation via $\Omega_3^{\mathrm{Spin}}(BSU(4)) = 0$}{Universal Pure-Twist Cancellation}}
+The $A_1$ action is conjugate in the level-one $SU(2)_L \times SU(2)_R$ current zero modes (modulo the diagonal center) to a vector-like order-$2$ null shift: on the left, the Cartan current is fixed and both root currents flip sign; on the right, the Cartan flips sign and the root currents exchange up to signs. Both adjoint actions are rotations by $\pi$, whose $SU(2)$ lifts have trace zero and are therefore conjugate. After separate chiral conjugations, $s$ equals a pair of identical Cartan elements, acting on lattice states by an ordinary order-$2$ null shift $(-1)^m$ or $(-1)^w$. Hence the $A_1$ bosons contribute zero to the anomaly.
 
-Consider first a shift-free point-group action $(\theta_L, \theta_R) : G \to SO(6)_L \times SO(6)_R$ lifting to a homomorphism $\rho_F = (\rho_F^L, \rho_F^R) : G \to SU(4)_L \times SU(4)_R$. Under the double cover $\pi : SU(4) \to SO(6)$, the complexified six-dimensional vector representation is canonically isomorphic to the exterior square of the fundamental four-dimensional representation:
-\begin{equation}
-  \theta_L \otimes_{\mathbb{R}} \mathbb{C} \cong \Lambda^2 \rho_F^L, \qquad
-  \theta_R \otimes_{\mathbb{R}} \mathbb{C} \cong \Lambda^2 \rho_F^R.
+\section{Explicit $D_4$ Vertex Cocycle and Lift}
+
+Concatenate the four left and four right $D_4$ coordinates. Set $D_8 = \{m \in \mathbb{Z}^8 : \sum m_i \text{ even}\}$, $a = \tfrac{1}{2}(1,\dots,1)$, and $\mathbf{1} = 2a$. The diagonally glued $D_4$ lattice is $D_8 \sqcup (a + D_8)$ with Lorentzian pairing $\langle m, n \rangle = \sum_{i=5}^8 m_i n_i - \sum_{i=1}^4 m_i n_i$. Set $B(m,n) = \sum_{i>j} m_i n_j$ and introduce symbols $Z^m$ ($m \in D_8$) and $H$ subject to
+\begin{equation}\label{eq:cocycle}
+Z^m Z^n = (-1)^{B(m,n)} Z^{m+n}, \qquad H Z^m = (-1)^{\langle a, m \rangle} Z^m H, \qquad H^2 = Z^{\mathbf{1}}.
 \end{equation}
-On any closed three-dimensional spin manifold $X$ equipped with a flat $G$-bundle, let $\xi(\rho, X) = \frac{1}{2}(\eta_{\mathrm{APS}}(\mathcal{D}_\rho) + \dim\ker\mathcal{D}_\rho)$ denote the Atiyah--Patodi--Singer (APS) reduced invariant of the three-dimensional Dirac operator coupled to $\rho$, and define the reduced invariant $\widetilde{\eta}(\rho, X) := \xi(\rho, X) - (\dim\rho)\,\xi(\mathbf{1}, X)$. In a shift-free action, the pure-$G$ worldsheet anomaly in $\mathbb{R}/\mathbb{Z}$ separates into left- and right-moving fermion-minus-boson contributions~\cite{DaiFreed1994,Fraiman2026NonAbelian,Tartaglia2026DaiFreed}:
-\begin{equation}\label{eq:twist-anom}
-  \mathcal{A}_{\mathrm{twist}}[X] \equiv
-  \left(\widetilde{\eta}(\rho_F^L, X) - \frac{1}{2}\widetilde{\eta}(\Lambda^2 \rho_F^L, X)\right)
-  - \left(\widetilde{\eta}(\rho_F^R, X) - \frac{1}{2}\widetilde{\eta}(\Lambda^2 \rho_F^R, X)\right)
-  \pmod{1}.
-\end{equation}
+Because $\langle a, m \rangle \in \mathbb{Z}$, $\langle a, \mathbf{1} \rangle = 0$, and $Z^{\mathbf{1}}$ is central, \eqref{eq:cocycle} defines an associative lattice cocycle algebra with normal forms $\pm Z^m H^\nu$ ($\nu \in \{0,1\}$) for weights $m + \nu a$, and reproduces the commutator $(-1)^{\langle p, q \rangle}$ on both cosets.
 
-\begin{theorem}[Pure-twist cancellation]\label{thm:pure-twist}
-Let $\rho : G \to SU(4)$ be any group homomorphism from a finite group $G$ into $SU(4)$.
-\begin{enumerate}
-  \item For any elements $x_1, x_2, x_3, x_4$ in a commutative ring satisfying $x_1 + x_2 + x_3 + x_4 = 0$,
-  \begin{equation}\label{eq:chern-id}
-    \sum_{1 \le p < q \le 4} (x_p + x_q)^2 = 2 \sum_{p=1}^4 x_p^2.
-  \end{equation}
-  \item For every closed three-dimensional spin manifold $X$ with a flat $G$-bundle,
-  \begin{equation}
-    \widetilde{\eta}(\rho, X) - \frac{1}{2}\widetilde{\eta}(\Lambda^2 \rho, X) \in \mathbb{Z}.
-  \end{equation}
-  Hence $\mathcal{A}_{\mathrm{twist}}[X] \equiv 0 \pmod{1}$ identically on $\Omega_3^{\mathrm{Spin}}(BG)$. In particular, for the $\mathrm{Dic}_{24}$ representations $(\rho_F^L, \rho_F^R)$ of Section~\ref{sec:susy} evaluated via Gilkey's spherical-space-form formula on $X_{Q_8} = S^3 / Q_8$,
-  \begin{equation}
-    \widetilde{\eta}(\rho_F^L, X_{Q_8}) - \frac{1}{2}\widetilde{\eta}(\Lambda^2\rho_F^L, X_{Q_8}) = -1, \qquad
-    \widetilde{\eta}(\rho_F^R, X_{Q_8}) - \frac{1}{2}\widetilde{\eta}(\Lambda^2\rho_F^R, X_{Q_8}) = 0.
-  \end{equation}
-\end{enumerate}
-\end{theorem}
+Define generator actions $A e_i = \delta_i e_{\sigma i}$ ($\delta_i = -1$ for $i \in J$, $+1$ otherwise) and auxiliary phases $t_i = -1$ on the listed subset ($+1$ otherwise), with coordinates numbered $1,\dots,4$ within each chiral block:
 
-\begin{proof}
-For claim~1, expanding the six pairwise squares gives
-\[
-  \sum_{1 \le p < q \le 4} (x_p + x_q)^2
-  = 3\sum_{p=1}^4 x_p^2 + 2\sum_{1 \le p < q \le 4} x_p x_q
-  = 2\sum_{p=1}^4 x_p^2 + \left(\sum_{p=1}^4 x_p\right)^2
-  = 2\sum_{p=1}^4 x_p^2.
-\]
-For claim~2, push the classifying map $f : X \to BG$ forward along $B\rho : BG \to BSU(4)$ to obtain $[X, B\rho \circ f] \in \Omega_3^{\mathrm{Spin}}(BSU(4))$. Because $SU(4)$ is connected and $\pi_1(SU(4)) = \pi_2(SU(4)) = 0$, the space $BSU(4)$ is $3$-connected, so $H_p(BSU(4); A) = 0$ for $1 \le p \le 3$ and any abelian coefficient group $A$. In the Atiyah--Hirzebruch spectral sequence $E^2_{p,q} = H_p(BSU(4); \Omega_q^{\mathrm{Spin}}(\mathrm{pt})) \Rightarrow \Omega_{p+q}^{\mathrm{Spin}}(BSU(4))$, we have $\Omega_3^{\mathrm{Spin}}(\mathrm{pt}) = 0$ and $E^2_{1,2} = E^2_{2,1} = E^2_{3,0} = 0$, so $\Omega_3^{\mathrm{Spin}}(BSU(4)) = 0$.
-
-Consequently, there exists a compact four-dimensional spin manifold $W$ with $\partial W = X$ over which the flat $SU(4)$-bundle extends to a smooth $SU(4)$-bundle $\mathcal{E} \to W$, carrying the induced real $SO(6)$-bundle $\mathcal{E}_{\mathbb{R}}$ with $\mathcal{E}_{\mathbb{R}} \otimes_{\mathbb{R}} \mathbb{C} \cong \Lambda^2 \mathcal{E}$. Applying the APS index theorem~\cite{APS1975II} on $W$ to the virtual bundles $\mathcal{E} - 4\mathbf{1}$ and $\Lambda^2\mathcal{E} - 6\mathbf{1}$ gives
-\begin{align}
-  \mathrm{Ind}(\mathcal{D}_{\mathcal{E} - 4\mathbf{1}}) &= \int_W \hat{A}(TW)\,\mathrm{ch}(\mathcal{E} - 4\mathbf{1}) - \widetilde{\eta}(\rho, X), \label{eq:aps-1}\\
-  \mathrm{Ind}(\mathcal{D}_{\Lambda^2\mathcal{E} - 6\mathbf{1}}) &= \int_W \hat{A}(TW)\,\mathrm{ch}(\Lambda^2\mathcal{E} - 6\mathbf{1}) - \widetilde{\eta}(\Lambda^2\rho, X). \label{eq:aps-2}
-\end{align}
-Since $c_1(\mathcal{E}) = 0$, the Chern roots $x_1, x_2, x_3, x_4$ of $\mathcal{E}$ sum to zero, and claim~1 implies $\mathrm{ch}_2(\Lambda^2\mathcal{E}) = 2\,\mathrm{ch}_2(\mathcal{E})$. Because $\hat{A}(TW) = 1 + \hat{A}_4(TW)$ has no degree-2 component, the four-form integrands in~\eqref{eq:aps-1} and $\frac{1}{2}\times\eqref{eq:aps-2}$ cancel identically:
-\[
-  \int_W \hat{A}(TW)\,\mathrm{ch}(\mathcal{E} - 4\mathbf{1})
-  - \frac{1}{2}\int_W \hat{A}(TW)\,\mathrm{ch}(\Lambda^2\mathcal{E} - 6\mathbf{1})
-  = \int_W \mathrm{ch}_2(\mathcal{E}) - \frac{1}{2}\int_W 2\,\mathrm{ch}_2(\mathcal{E}) = 0.
-\]
-Moreover, in three and four Euclidean dimensions the spinor bundles $\mathbb{S}_3$ and $\mathbb{S}_4^\pm$ are pseudoreal; tensoring with the real vector bundle $\mathcal{E}_{\mathbb{R}}$ equips $\mathcal{D}_{\Lambda^2\mathcal{E}}$ on both $X$ and $W$ with a quaternionic structure $J$ ($J^2 = -1$) commuting with the Dirac operator. By Kramers doubling, every nonzero eigenvalue and harmonic zero-mode space of $\mathcal{D}_{\Lambda^2\mathcal{E}}$ has even complex multiplicity, so $\mathrm{Ind}(\mathcal{D}_{\Lambda^2\mathcal{E} - 6\mathbf{1}}) \in 2\mathbb{Z}$. Subtracting $\frac{1}{2}\times\eqref{eq:aps-2}$ from~\eqref{eq:aps-1} yields $\widetilde{\eta}(\rho, X) - \frac{1}{2}\widetilde{\eta}(\Lambda^2\rho, X) \in \mathbb{Z}$. Finally, Gilkey's spherical-space-form formula~\cite{Gilkey1984}
-\[
-  \xi(\sigma, S^3 / \tau(Q_8)) = \frac{1}{|Q_8|} \sum_{g \in Q_8 \setminus \{1\}} \frac{\mathrm{Tr}\,\sigma(g)}{\det(\tau(g) - I_2)}
-\]
-evaluates directly to $\widetilde{\eta}(\rho_F^L, X_{Q_8}) = -\frac{15}{8}$, $-\frac{1}{2}\widetilde{\eta}(\Lambda^2\rho_F^L, X_{Q_8}) = \frac{7}{8}$ (sum $-1$) and $\widetilde{\eta}(\rho_F^R, X_{Q_8}) = -1$, $-\frac{1}{2}\widetilde{\eta}(\Lambda^2\rho_F^R, X_{Q_8}) = 1$ (sum $0$).
-\end{proof}
-
-\section{\texorpdfstring{The Admissible $\mathrm{Dic}_{24}$ Toroidal Space-Group Model}{The Admissible Dic24 Toroidal Space-Group Model}}
-
-Theorem~\ref{thm:pure-twist} demonstrates that any non-Abelian orbifold anomaly surviving spin-lift compatibility must originate from momentum and winding shifts in the general toroidal action~\cite{Fraiman2026NonAbelian}:
-\begin{equation}\label{eq:space-group-act}
-  g\,|p_L, p_R\rangle = \exp\!\Bigl(2\pi i\bigl(-v_L(g)\cdot p_L + v_R(g)\cdot p_R\bigr)\Bigr)\,|\theta_L(g)p_L,\, \theta_R(g)p_R\rangle.
-\end{equation}
-
-\subsection{\texorpdfstring{Dicyclic Group $\mathrm{Dic}_{24}$ and Abelianization}{Dicyclic Group Dic24 and Abelianization}}
-
-Let $G = \mathrm{Dic}_{24}$ be the dicyclic group of order $24$ (\texttt{SmallGroup(24, 4)}):
-\begin{equation}
-  \mathrm{Dic}_{24} = \langle r, s \mid r^{12} = 1,\; s^2 = r^6,\; s^{-1} r s = r^{-1} \rangle.
-\end{equation}
-Writing elements in unique normal form $g = r^a s^b$ with $a \in \{0, \dots, 11\}$ and $b \in \{0, 1\}$, the group product rules are
-\begin{align*}
-  (r^{a_1})(r^{a_2}s^{b_2}) &= r^{(a_1+a_2)\bmod 12}s^{b_2}, &
-  (r^{a_1}s)(r^{a_2}) &= r^{(a_1-a_2)\bmod 12}s, \\
-  (r^{a_1}s)(r^{a_2}s) &= r^{(a_1+6-a_2)\bmod 12}.
-\end{align*}
-The commutator subgroup is $[\mathrm{Dic}_{24}, \mathrm{Dic}_{24}] = \langle r^2 \rangle \cong \mathbb{Z}_6$, and the abelianization map is the surjective homomorphism
-\begin{equation}
-  \Pi = (\Pi_1, \Pi_2) : \mathrm{Dic}_{24} \twoheadrightarrow \mathbb{Z}_2 \times \mathbb{Z}_2, \qquad
-  \Pi(r^a s^b) = (a \bmod 2,\, b) \in \{0, 1\}^2.
-\end{equation}
-The Sylow $2$-subgroup of $\mathrm{Dic}_{24}$ is the quaternion subgroup
-\[
-  Q_8 = \langle r^3, s \rangle = \{1,\, r^6,\, r^3,\, r^9,\, s,\, r^6 s,\, r^3 s,\, r^9 s\}.
-\]
-
-\subsection{\texorpdfstring{Decoupled Even Unimodular $(6, 6)$ Narain Lattice}{Decoupled Even Unimodular (6, 6) Narain Lattice}}
-
-Factor the six-torus as $T^6 = S^1 \times T^5$ at the enhanced-symmetry point where the momentum-winding lattice decomposes orthogonally under the Lorentzian inner product $(P, P')_{\mathrm{Lor}} = p_R \cdot p_R' - p_L \cdot p_L'$ as
-\begin{equation}
-  \Gamma^{6,6} = I\!I_{1,1} \oplus \Gamma^{5,5}\bigl(\Lambda_R(A_1) \oplus \Lambda_R(D_4)\bigr) \subset \mathbb{R}^{6,6}.
-\end{equation}
-On the circle $S^1$ (coordinate~$0$), $I\!I_{1,1}$ is spanned by $e_m = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}})$ and $e_w = (-\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}})$ with Gram matrix $U = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$. On $T^5$ (coordinates~$1, \dots, 5$), $\Gamma^{5,5}(\Lambda_5) = \{(p_L, p_R) \in \Lambda_5^* \times \Lambda_5^* : p_L - p_R \in \Lambda_5\}$ is constructed from the rank-5 even root lattice $\Lambda_5 = \Lambda_R(A_1) \oplus \Lambda_R(D_4)$, using the $\mathbb{Z}$-basis $\{(\alpha_1, 0), \dots, (\alpha_5, 0), (\mu_1, \mu_1), \dots, (\mu_5, \mu_5)\}$ of simple roots $\alpha_k$ and dual fundamental weights $\mu_k$ ($\alpha_j \cdot \mu_k = \delta_{jk}$). In this 12-vector basis, the Gram matrix of $\Gamma^{6,6}$ is the $12 \times 12$ integer matrix
-\begin{equation}
-  G_{12} = \begin{pmatrix} U & 0 & 0 \\ 0 & -C_{A_1 \oplus D_4} & -I_5 \\ 0 & -I_5 & 0 \end{pmatrix}, \qquad
-  C_{A_1 \oplus D_4} = \begin{pmatrix}
-    2 & 0 & 0 & 0 & 0 \\
-    0 & 2 & -1 & 0 & 0 \\
-    0 & -1 & 2 & -1 & -1 \\
-    0 & 0 & -1 & 2 & 0 \\
-    0 & 0 & -1 & 0 & 2
-  \end{pmatrix}.
-\end{equation}
-
-Define the crystallographic rotations $(\theta_L, \theta_R) : \mathrm{Dic}_{24} \to SO(6)_L \times SO(6)_R$ so that both $\theta_L$ and $\theta_R$ fix coordinate~$0$ ($S^1$). On coordinates~$0, \dots, 5$:
-\begin{equation}
-  \theta_L(r) = \mathrm{diag}(1, 1, M_i), \qquad
-  \theta_L(s) = \mathrm{diag}(1, 1, M_j),
-\end{equation}
-where $M_i = \bigl(\begin{smallmatrix} 0 & -1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & -1 & 0 \end{smallmatrix}\bigr)$ and $M_j = \bigl(\begin{smallmatrix} 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ -1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \end{smallmatrix}\bigr)$ lie in $W(D_4) \cap SO(4)$, and
-\begin{equation}
-  \theta_R(r) = \mathrm{diag}\!\left(1, 1, 1, \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}\right), \qquad
-  \theta_R(s) = \mathrm{diag}\!\left(1, -1, -1, -1, \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}\right).
-\end{equation}
-Because $\theta_L(g)$ and $\theta_R(g)$ act by elements of $W(A_1) \times W(D_4)$ on coordinates~$1, \dots, 5$, they act trivially on the discriminant group $\Lambda_5^* / \Lambda_5$ and induce exact integer matrices $A_g = A_r^a A_s^b \in GL(12, \mathbb{Z})$ on our basis of $\Gamma^{6,6}$ (given explicitly as \texttt{PC8320.Ar} and \texttt{PC8320.As}). Assign to $g = r^a s^b$ the half-lattice shift supported purely on $I\!I_{1,1}$:
-\begin{equation}\label{eq:shift-def}
-  V(r^a s^b) = \frac{\Pi_1(g)}{2}\,e_m + \frac{\Pi_2(g)}{2}\,e_w
-  = \frac{a \bmod 2}{2}\,e_m + \frac{b}{2}\,e_w \in \frac{1}{2}I\!I_{1,1}.
-\end{equation}
-
-\begin{theorem}[Unimodular Narain isometry and space-group action]\label{thm:lattice}\leavevmode
-\begin{enumerate}
-  \item $G_{12}$ is symmetric with even diagonal entries, and there exists an explicit unimodular change-of-basis matrix $P_{12} \in GL(12, \mathbb{Z})$ (\texttt{PC8320.P12}) satisfying $P_{12} G_{12} P_{12}^T = I\!I_{6,6} = U^{\oplus 6}$ and $|\det G_{12}| = 1$.
-  \item The map $g \mapsto A_g$ is a group homomorphism $\mathrm{Dic}_{24} \to O(G_{12}; \mathbb{Z})$, i.e.\ $A_{gh} = A_g A_h$ and $A_g^T G_{12} A_g = G_{12}$ for all $g, h \in \mathrm{Dic}_{24}$.
-  \item Every $A_h$ fixes $V(g)$, and $A_h^{-1} V(g) + V(h) - V(gh) \in \Gamma^{6,6}$ for all $g, h \in \mathrm{Dic}_{24}$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Writing $C_{A_1 \oplus D_4} = B_5 + B_5^T$ with $B_5$ upper-triangular integral and $\mathrm{diag}(B_5) = (1,1,1,1,1)$, congruence by $\bigl(\begin{smallmatrix} I_5 & -B_5 \\ 0 & -I_5 \end{smallmatrix}\bigr) \in GL(10, \mathbb{Z})$ sends $\bigl(\begin{smallmatrix} -(B_5+B_5^T) & -I_5 \\ -I_5 & 0 \end{smallmatrix}\bigr)$ to $\bigl(\begin{smallmatrix} 0 & I_5 \\ I_5 & 0 \end{smallmatrix}\bigr)$, and coordinate permutation gives $P_{12} G_{12} P_{12}^T = U^{\oplus 6}$ with explicit integer inverse $P_{12}^{-1}$. Exact integer matrix arithmetic confirms $A_r^{12} = I_{12}$, $A_s^2 = A_r^6$, $A_s A_r = A_r^{11} A_s$, and $A_r^T G_{12} A_r = A_s^T G_{12} A_s = G_{12}$, proving claim~2. Since $A_r$ and $A_s$ act as $I_2$ on indices $\{0, 1\}$, $A_h^{-1} V(g) = V(g)$, and $V(g) + V(h) - V(gh) \in \mathbb{Z}e_m \oplus \mathbb{Z}e_w \subset \Gamma^{6,6}$ because $\Pi : \mathrm{Dic}_{24} \to (\mathbb{Z}_2)^2$ is a group homomorphism. Because $I\!I_{1,1}$ is untwisted and its 2-cocycle $\epsilon(p, q) = (-1)^{m_p w_q}$ is integer-valued on $\Gamma^{6,6}$, the shift operators commute and lift $(A_g, V(g))$ to an honest (non-projective) $\mathrm{Dic}_{24}$ action on the Narain CFT.
-\end{proof}
-
-\section{Supercharge Action, Sectorwise Cancellation, and SUSY Breaking}\label{sec:susy}
-
-Let $\omega = e^{2\pi i / 3} = \frac{-1 + i\sqrt{3}}{2}$. Define $\rho_F = (\rho_F^L, \rho_F^R) : \mathrm{Dic}_{24} \to SU(4)_L \times SU(4)_R$ on generators by
-\begin{align}
-  \rho_F^L(r) &= \mathrm{diag}(1, 1, i, -i), &
-  \rho_F^L(s) &= \begin{pmatrix} -1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & 0 & -1 \\ 0 & 0 & 1 & 0 \end{pmatrix}, \\
-  \rho_F^R(r) &= \mathrm{diag}(\omega, \omega^2, \omega, \omega^2), &
-  \rho_F^R(s) &= \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix},
-\end{align}
-and $\rho_F^{L/R}(r^a s^b) = \rho_F^{L/R}(r)^a \rho_F^{L/R}(s)^b$, with $\rho_F(g) = \rho_F^L(g) \oplus \rho_F^R(g)$ acting on $\mathbb{C}^8 = \mathbb{C}^4_L \oplus \mathbb{C}^4_R$.
-
-\begin{theorem}[Supercharge compatibility, sectorwise cancellation, and SUSY breaking]\label{thm:susy}\leavevmode
-\begin{enumerate}
-  \item $\rho_F : \mathrm{Dic}_{24} \to SU(4)_L \times SU(4)_R$ is an injective unitary homomorphism satisfying $\mathrm{Tr}(\Lambda^2 \rho_F^L(g)) = \mathrm{Tr}(\theta_L(g))$ and $\mathrm{Tr}(\Lambda^2 \rho_F^R(g)) = \mathrm{Tr}(\theta_R(g))$ for all $g \in \mathrm{Dic}_{24}$.
-  \item Neither $-I_4 \in SU(4)_L$ nor $-I_4 \in SU(4)_R$ lies in the image of $\mathrm{Dic}_{24}$. Thus both spin-lift extensions split ($w_2(\theta_L) = w_2(\theta_R) = 0$), and mixed GSO anomalies vanish.
-  \item Every commuting pair $(f, g) \in \mathrm{Dic}_{24}^2$ ($fg = gf$, $216$ pairs in total) fixes at least one nonzero supercharge $v \in \mathbb{C}^8$: $\rho_F(f)v = v$ and $\rho_F(g)v = v$. Consequently, every $(f, g)$ torus sector has vanishing one-loop contribution $\mathcal{Z}[f, g](\tau, \bar{\tau}) = 0$.
-  \item The full group fixes no nonzero supercharge ($\rho_F(g)v = v\ \forall g \Rightarrow v = 0$), and no massless gravitino survives in any nontrivial twisted sector $g \in \mathrm{Dic}_{24} \setminus \{1\}$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-The dicyclic generator relations
-\[
-  \rho_F^L(r)^4 = I_4, \quad \rho_F^R(r)^3 = I_4, \quad
-  \rho_F^{L/R}(s)^2 = \rho_F^{L/R}(r)^6, \quad
-  \rho_F^{L/R}(s)\rho_F^{L/R}(r) = \rho_F^{L/R}(r)^{11}\rho_F^{L/R}(s),
-\]
-together with unit determinants, unitarity, injectivity, and the exterior-square trace relation $\frac{1}{2}((\mathrm{Tr}\,U)^2 - \mathrm{Tr}(U^2)) = \mathrm{Tr}(\theta(g))$, follow by direct evaluation across $\mathrm{Dic}_{24}$. For claim~2, $\rho_F^L(r^a)_{0,0} = 1 \neq -1$, $\rho_F^L(r^a s)_{2,2} = 0 \neq -1$, $\rho_F^R(r^a)_{0,0} = \omega^a \neq -1$ (as $(\omega^a)^3 = 1 \neq (-1)^3$), and $\rho_F^R(r^a s)_{0,0} = 0 \neq -1$.
-
-For claim~3, suppose $fg = gf$. If $f, g \in \langle r \rangle$, both fix the left supercharge $e_0 = (1,0,0,0;\,0,0,0,0)^T$. Otherwise at least one element has the form $r^a s$; its centralizer in $\mathrm{Dic}_{24}$ is the order-4 cyclic subgroup $\langle r^a s \rangle = \{1,\allowbreak\, r^6,\allowbreak\, r^a s,\allowbreak\, r^{(a+6)\bmod 12} s\}$. On right movers, $\rho_F^R(r^6) = I_4$ and $\rho_F^R(r^a s)$ fixes $(\omega^a, 1, 0, 0)^T$ since $\omega^{2a}\cdot\omega^a = \omega^{3a} = 1$ (and $\omega^{(a+6)\bmod 12} = \omega^a$), so $v_a = (0,0,0,0;\,\omega^a, 1, 0, 0)^T \neq 0$ is fixed by both $f$ and $g$. By Riemann's quartic Jacobi-theta identity~\cite{Larotonda2026Abelian}, $\mathcal{Z}[f, g](\tau, \bar{\tau}) = 0$ in every commuting sector.
-
-For claim~4, $\rho_F(r)v = v$ forces $v_2 = \dots = v_7 = 0$ because $i, -i, \omega, \omega^2 \neq 1$, after which $\rho_F(s)v = v$ gives $-v_0 = v_0$ and $-v_1 = v_1$, so $v = 0$. In any twisted sector $g \neq 1$: if $\Pi(g) \neq (0, 0)$, the non-integral $I\!I_{1,1}$ shift $V(g)$ raises the internal ground-state conformal weight by at least $\frac{1}{8} > 0$, lifting all massless states; if $\Pi(g) = (0, 0)$, then $g \in \{r^2, r^4, r^6, r^8, r^{10}\}$. For $g \in \{r^2, r^{10}\}$, both $\theta_L(g) \neq I_6$ and $\theta_R(g) \neq I_6$; for $g \in \{r^4, r^8\}$, $r \in \mathcal{C}_{\mathrm{Dic}_{24}}(g)$ acts nontrivially on left movers ($\theta_L(r) \neq I_6$); and for $g = r^6$, $s \in \mathcal{C}_{\mathrm{Dic}_{24}}(r^6)$ acts nontrivially on right movers ($\theta_R(s) \neq I_6$), projecting out all twisted gravitini.
-\end{proof}
-
-\section{Cyclic Level Matching and Non-Vanishing Pure-\texorpdfstring{$G$}{G} Anomaly}
-
-Because the worldsheet CFT factorizes into $\mathcal{T}_{S^1} \otimes \mathcal{T}_{T^5 \oplus \mathrm{RNS}}$ with $T^5 \oplus \mathrm{RNS}$ completely shift-free (zero anomaly by Theorem~\ref{thm:pure-twist}) and $S^1$ completely untwisted ($\theta_L|_{S^1} = \theta_R|_{S^1} = +1$), the pure-$G$ worldsheet anomaly coincides modulo~$1$ with the bosonic shift anomaly of the lattice CFT on $I\!I_{1,1}$~\cite{DijkgraafWitten1990,JohnsonFreyd2021,Gannon1996,Tartaglia2026DaiFreed}. With the Frenkel--Kac bilinear form $B_{I\!I_{1,1}} = \bigl(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\bigr)$ ($B_{I\!I_{1,1}} + B_{I\!I_{1,1}}^T = U$) and carry 2-cocycle $\Lambda(g_2, g_3) = V(g_2) + V(g_3) - V(g_2 g_3) = \Pi_1(g_2)\Pi_1(g_3)e_m + \Pi_2(g_2)\Pi_2(g_3)e_w$, the exact anomaly 3-cocycle on $\mathrm{Dic}_{24}$ is
-\begin{equation}\label{eq:phi3}
-  \Phi_3(g_1, g_2, g_3) = V(g_1)^T B_{I\!I_{1,1}} \Lambda(g_2, g_3)
-  = \frac{1}{2}\,\Pi_1(g_1)\,\Pi_2(g_2)\,\Pi_2(g_3) \in \left\{0, \frac{1}{2}\right\}.
-\end{equation}
-
-\begin{theorem}[Cyclic level matching and cyclic anomaly triviality]\label{thm:cyclic}\leavevmode
-\begin{enumerate}
-  \item Every element $g \in \mathrm{Dic}_{24}$ of order $N = \mathrm{ord}(g)$ satisfies ordinary cyclic level matching~\cite{Fraiman2026NonAbelian}:
-  \begin{equation}
-    \sum_{j=1}^3 \{\theta_j^R(g)\} - \sum_{j=1}^3 \{\theta_j^L(g)\} + (v_R^*(g))^2 - (v_L^*(g))^2 \in \frac{2\mathbb{Z}}{N}.
-  \end{equation}
-  \item $\Phi_3$ satisfies $\delta\Phi_3 \equiv 0 \pmod{\mathbb{Z}}$ on $\mathrm{Dic}_{24}^4$, and on every cyclic subgroup $\langle g \rangle \cong \mathbb{Z}_N$ it equals $\delta\beta_g \pmod{\mathbb{Z}}$ for the $N$-periodic 2-cochain $\beta_g(x, y) = \frac{1}{4}(x\bmod 2)(y\bmod 4)$ when $\Pi(g) = (1, 1)$ and $\beta_g = 0$ otherwise. Thus the anomaly vanishes on $\Omega_3^{\mathrm{Spin}}(B\langle g \rangle)$ for all $g \in \mathrm{Dic}_{24}$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Since $S^1$ is untwisted, $v_{L/R}^*(g) = v_{L/R}(g)$ and $(v_R(g))^2 - (v_L(g))^2 = \frac{1}{2}\Pi_1(g)\Pi_2(g)$. For $g = r^a$ ($b = 0$), $(v_R)^2 - (v_L)^2 = 0$, and spin-lift compatibility $N\sum\{\theta_j^{L/R}\} \in 2\mathbb{Z}$ gives level matching. For $g = r^a s$ ($b = 1$), $g^2 = r^6$ implies $N = 4$, $\sum\{\theta_j^L\} = 0 + \frac{1}{2} + \frac{1}{2} = 1$, $\sum\{\theta_j^R\} = 0 + \frac{1}{2} + \frac{1}{2} = 1$, and $(v_R)^2 - (v_L)^2 = \frac{1}{2}(a\bmod 2) \in \{0, \frac{1}{2}\}$, so $1 - 1 + \frac{1}{2}(a\bmod 2) = \frac{1}{2}(a\bmod 2) \in \{0, \frac{1}{2}\} \subset \frac{2\mathbb{Z}}{4}$. Next, $\delta\Phi_3(g_1,g_2,g_3,g_4) = \Lambda(g_1,g_2)^T B_{I\!I_{1,1}} \Lambda(g_3,g_4) \in \mathbb{Z}$. When $\Pi(g) \neq (1, 1)$, $\Phi_3|_{\langle g \rangle} = 0$; when $\Pi(g) = (1, 1)$, $N = 4$ and
-\begin{align*}
-  \delta\beta_g(x, y, z) &= \frac{1}{4}\bigl[(y\bmod 2) - ((x+y)\bmod 2) + (x\bmod 2)\bigr](z\bmod 4) \\
-  &\quad + \frac{1}{4}(x\bmod 2)\bigl[((y+z)\bmod 4) - (y\bmod 4) - (z\bmod 4)\bigr] \\
-  &\equiv \frac{1}{2}(x\bmod 2)(y\bmod 2)(z\bmod 2) \pmod{1}.
-\end{align*}
-\end{proof}
-
-\begin{theorem}[Non-vanishing pure-$G$ spin-bordism and genus-2 modular anomaly]\label{thm:anomaly}\leavevmode
-\begin{enumerate}
-  \item Set $q_A = r^3$, $q_B = r^6 s$, and $q_C = r^9 s$ in $Q_8 \le \mathrm{Dic}_{24}$, satisfying $q_A q_B = q_C$, $q_B q_C = q_A$, and $q_C q_A = q_B$. In the normalized bar complex $C_*(\mathrm{Dic}_{24}; \mathbb{Z})$, the 3-chain
-  \begin{equation}
-    z_{Q_8} := (q_A, q_B, q_C) + (q_B, q_C, q_A) + (q_C, q_A, q_B)
-  \end{equation}
-  is a closed 3-cycle ($\partial_3 z_{Q_8} = 0$) satisfying $\langle \Phi_3, z_{Q_8} \rangle = \frac{1}{2} + 0 + 0 = \frac{1}{2} \notin \mathbb{Z}$.
-  \item $[\Phi_3]$ is a nontrivial class of exact order~$2$ in $H^3(\mathrm{Dic}_{24}; \mathbb{Q}/\mathbb{Z})$, and the pure-$\mathrm{Dic}_{24}$ worldsheet anomaly phase on the spin spherical space form $X_{Q_8} = S^3 / Q_8 \in \Omega_3^{\mathrm{Spin}}(B\mathrm{Dic}_{24})$ is
-  \begin{equation}
-    \exp\bigl(2\pi i\,\mathcal{A}[X_{Q_8}]\bigr) = \exp\!\left(2\pi i \cdot \frac{1}{2}\right) = -1 \neq +1.
-  \end{equation}
-  \item On a genus-2 Riemann surface $\Sigma_2$, the flat $\mathrm{Dic}_{24}$-bundle with canonical holonomies $(A_1, B_1, A_2, B_2) = (r^3, 1, s, 1)$ satisfies $[r^3, 1][s, 1] = 1$ and is fixed by the explicit Dehn-twist mapping class $\varphi_{\mathrm{cT}}^2 \in \mathrm{Mod}(\Sigma_2)$ (\texttt{PC8320.phiCT}) whose symplectic matrix $M_{\mathrm{cT}}^2 = \bigl(\begin{smallmatrix} I_2 & 0 \\ S & I_2 \end{smallmatrix}\bigr) \in Sp(4, \mathbb{Z})$ with $S = \bigl(\begin{smallmatrix} 0 & 2 \\ 2 & 0 \end{smallmatrix}\bigr)$ (acting on the homology column vector $(A_1, A_2, B_1, B_2)^T$ as $A' = A,\; B' = B + S A$) shifts the Siegel period matrix $\Omega$ by $\Omega \mapsto \Omega + S$ with trivial oscillator determinant factor $\det(I_2) = 1$. Under this modular transformation, the genus-2 Narain partition function in sector $(r^3, 1; s, 1)$ transforms by an exact factor of $-1$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-Using $q_A q_B = q_C$, $q_B q_C = q_A$, and $q_C q_A = q_B$, the twelve 2-simplices in $\partial_3 z_{Q_8}$ cancel pairwise. Since $\Pi(q_A) = (1, 0)$, $\Pi(q_B) = (0, 1)$, and $\Pi(q_C) = (1, 1)$, formula~\eqref{eq:phi3} gives $\Phi_3(q_A, q_B, q_C) = \frac{1}{2}$ and $\Phi_3(q_B, q_C, q_A) = \Phi_3(q_C, q_A, q_B) = 0$. If any 2-cochain $\beta : \mathrm{Dic}_{24}^2 \to \mathbb{Q}$ satisfied $\delta\beta - \Phi_3 \in \mathbb{Z}$, summing over $z_{Q_8}$ would telescope the $\beta$ terms to zero and yield $-\frac{1}{2} \in \mathbb{Z}$, impossible. Because $H_3(Q_8; \mathbb{Z}) \cong \mathbb{Z}_8$ is generated by the fundamental class $[X_{Q_8}]$ of $X_{Q_8} = S^3 / Q_8$, any closed 3-cycle $[z_{Q_8}] \in H_3(Q_8; \mathbb{Z})$ pairing to $\frac{1}{2} \pmod{1}$ with the order-2 class $[\Phi_3|_{Q_8}]$ is an odd multiple $(2t+1)[X_{Q_8}]$, forcing $\langle \Phi_3, [X_{Q_8}] \rangle \equiv \frac{1}{2} \pmod{1}$. Combining with $\mathcal{A}_{\mathrm{twist}}[X_{Q_8}] \equiv 0 \pmod{1}$ from Theorem~\ref{thm:pure-twist} gives $\exp(2\pi i\,\mathcal{A}[X_{Q_8}]) = -1$.
-
-Finally, on $\Sigma_2$, direct composition of Lickorish Dehn twists on $\pi_1(\Sigma_2)$ gives $\varphi_{\mathrm{cT}}(r^3, 1, s, 1) = (r^3, r^6 s, r^6 s, r^3)$ and $\varphi_{\mathrm{cT}}^2(r^3, 1, s, 1) = (r^3, 1, s, 1)$ with $M_{\mathrm{cT}}^2 J_4 (M_{\mathrm{cT}}^2)^T = J_4$. In sector $(r^3, 1; s, 1)$, the $I\!I_{1,1}$ lattice sum runs over $(m_1, w_1) = (n_1 + \frac{1}{2}, k_1)$ on handle~$1$ (from $V(r^3) = \frac{1}{2}e_m$) and $(m_2, w_2) = (n_2, k_2 + \frac{1}{2})$ on handle~$2$ (from $V(s) = \frac{1}{2}e_w$). Under $\Omega_{12} \mapsto \Omega_{12} + 2$, the Lorentzian exponent $\frac{1}{2}(p_L^{(1)}p_L^{(2)}\cdot 4 - p_R^{(1)}p_R^{(2)}\cdot 4) = 2(p_L^{(1)}p_L^{(2)} - p_R^{(1)}p_R^{(2)}) = -2(m_1 w_2 + w_1 m_2)$ shifts by
-\[
-  -2\Bigl[\bigl(n_1 + \tfrac{1}{2}\bigr)\bigl(k_2 + \tfrac{1}{2}\bigr) + k_1 n_2\Bigr]
-  = -\bigl(2n_1 k_2 + 2k_1 n_2 + n_1 + k_2\bigr) - \frac{1}{2} \in \mathbb{Z} - \frac{1}{2},
-\]
-multiplying every term of the genus-2 partition function by $\exp(2\pi i(-\frac{1}{2})) = -1$.
-\end{proof}
-
-\section{Formal Verification and Reproducibility}
-
-All finite group, Narain lattice, unitary representation, supercharge preservation, supersymmetry breaking, cyclic level-matching, bar-cycle group-cohomology, and genus-2 mapping-class theorems are machine-verified in Lean~4.35.0 (module \texttt{lean/\allowbreak PC8320.lean}, compiled with \texttt{-Dwarning\allowbreak AsError=true}, zero \texttt{sorry}, and zero \texttt{native\_\allowbreak decide}, relying solely on the standard axioms \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}) and independently checked in pure Python~3 standard-library arithmetic (script \texttt{verify\_\allowbreak pc8320.py}, including seven negative tamper controls). The differential-topological identifications connecting the 3D APS $\eta$-invariant to $\Omega_3^{\mathrm{Spin}}(BSU(4)) = 0$ (Theorem~\ref{thm:pure-twist}(2)) and linking $[X_{Q_8}] \in \Omega_3^{\mathrm{Spin}}(B\mathrm{Dic}_{24})$ to $[z_{Q_8}] \in H_3(Q_8; \mathbb{Z})$ (Theorem~\ref{thm:anomaly}(2)) are proved analytically above and verified via Gilkey's formula and the genus-2 Siegel--Narain transformation. Table~\ref{tab:correspondence} summarizes the correspondence.
-
-\begin{table}[htbp]
-\centering
-\footnotesize
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.38\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth}}
+\begin{center}
+\begin{tabular}{llll}
 \toprule
-\textbf{Theorem / Claim} & \textbf{Lean~4.35.0 (\texttt{lean/PC8320.lean})} & \textbf{Python Verifier} \\
+Generator and block & $\sigma$ & $J$ & $\{i : t_i = -1\}$ \\
 \midrule
-Theorem~\ref{thm:pure-twist}: $SU(4)\to SO(6)$ Chern identity \& Gilkey $\eta$ on $X_{Q_8}$ &
-\texttt{pure\_twist\_chern\_identity},\newline \texttt{pure\_twist\_gilkey\_\allowbreak cancellation\_Q8} &
-\texttt{verify\_suite\_1\_\allowbreak pure\_twist} \\
-Theorem~\ref{thm:lattice}: $\mathrm{Dic}_{24}$, $G_{12}\cong I\!I_{6,6}$, space-group action &
-\texttt{dic24\_presentation\_\allowbreak and\_nonabelian}, \texttt{G12\_even\_unimodular\_\allowbreak isometric\_II66}, \texttt{latAct\_mul}, \texttt{latAct\_preserves\_G12}, \texttt{space\_group\_hom\_mod2} &
-\texttt{verify\_suite\_2\_\allowbreak group\_and\_lattice} \\
-Theorem~\ref{thm:susy}: $SU(4)^2$ lift, 216/216 torus sectors, SUSY breaking &
-\texttt{rho\_in\_SU4}, \texttt{rhoF\_injective}, \texttt{spin\_lift\_no\_minus\_id}, \texttt{spin\_lift\_boson\_\allowbreak trace\_compat}, \texttt{commuting\_pair\_\allowbreak common\_supercharge}, \texttt{no\_global\_supercharge}, \texttt{no\_twisted\_gravitino} &
-\texttt{verify\_suite\_3\_\allowbreak supercharges\_\allowbreak and\_susy} \\
-Theorem~\ref{thm:cyclic}: Cyclic level matching \& cyclic coboundary $\beta_g$ &
-\texttt{elemOrd\_exact}, \texttt{cyclic\_level\_matching}, \texttt{Phi3\_is\_3cocycle}, \texttt{Phi3\_cyclic\_coboundary} &
-\texttt{verify\_suite\_4\_\allowbreak cyclic\_tests} \\
-Theorem~\ref{thm:anomaly}: $\partial_3 z_{Q_8}=0$, $[\Phi_3]\neq 0$, genus-2 anomaly, main theorem &
-\texttt{Phi3\_nontrivial\_in\_H3}, \texttt{genus2\_mapping\_\allowbreak class\_anomaly}, \texttt{pc8320\_counterexample\_main} &
-\texttt{verify\_suite\_5\_\allowbreak nontrivial\_anomaly},\newline \texttt{verify\_suite\_6\_\allowbreak negative\_tamper\_\allowbreak controls} \\
+$r, L$ & $(12)(34)$ & $\{2,4\}$ & $\varnothing$ \\
+$s, L$ & $(13)(24)$ & $\{2,3\}$ & $\varnothing$ \\
+$r, R$ & $(243)$ & $\varnothing$ & $\varnothing$ \\
+$s, R$ & $(34)$ & $\{1,2,3,4\}$ & $\{1\}$ \\
 \bottomrule
 \end{tabular}
-\caption{Correspondence between manuscript theorems, Lean~4.35.0 declarations in namespace \texttt{PC8320}, and test suites in \texttt{verify\_pc8320.py}.}\label{tab:correspondence}
-\end{table}
+\end{center}
 
-\begin{thebibliography}{99}
+Thus the left action is left multiplication by $i, j$ on $\mathbb{H} = \operatorname{span}\{1,i,j,k\}$, and the right action is a $3$-cycle and minus a transposition. Putting $b = Aa - a$ and $d_A(m) = \sum_{i<j,\,\sigma i > \sigma j} m_i m_j + \sum_{t_i = -1} m_i$, define the automorphism
+\begin{equation}\label{eq:lift}
+Z^m \longmapsto (-1)^{d_A(m)} Z^{Am}, \qquad H \longmapsto Z^b H,
+\qquad\text{i.e.}\qquad
+u_A(m + \nu a) = (-1)^{d_A(m) + \nu B(Am, b)}.
+\end{equation}
+On temporary anticommuting integer generators $Z_i$, $Z_i \mapsto t_i Z_{\sigma i}^{\delta_i}$ is an algebra automorphism whose reordering sign is $d_A(m)$. Since $\langle b+a, Am \rangle = \langle a, m \rangle$ and $(Z^b H)^2 = (-1)^{\langle a,b\rangle + B(b,b)} Z^{2b+\mathbf{1}}$ with $\langle a,b\rangle \equiv |J|/2 \equiv \binom{|J|}{2} \pmod 2$ (as $|J|$ is even), \eqref{eq:lift} preserves \eqref{eq:cocycle} on both cosets. Iterating \eqref{eq:lift} gives $r^{12}(H) = H$, $s^2(H) = r^6(H) = -Z^{(-1,-1,-1,-1,0,0,0,0)} H$, and $sr(H) = r^{11}s(H) = +Z^{(0,0,-1,-1,-1,-1,-1,-1)} H$, verifying all three dicyclic relations on every lattice state (also checked by \texttt{check\_lift.py}).
 
-\bibitem{Fraiman2026NonAbelian}
-B.~Fraiman, V.~Larotonda, and M.~Tartaglia,
-``Non-abelian asymmetric orbifolds with vanishing one-loop vacuum energy,''
-arXiv:2607.15349 [hep-th] (2026).
+\section{Enhanced $\mathrm{Spin}(8)_L \times \mathrm{Spin}(8)_R$ Lift, Supercharges, and Level Matching}
 
-\bibitem{Larotonda2026Abelian}
-V.~Larotonda, M.~Montero, and M.~Tartaglia,
-``Asymmetric orbifolds with vanishing one-loop vacuum energy,''
-arXiv:2602.07113 [hep-th] (2026).
+Realize the level-one $\mathrm{Spin}(8)$ current algebra on each chiral side via four auxiliary complex fermions with real/imaginary parts $X_i, Y_i$ transforming orthogonally as
+\begin{equation}\label{eq:aux}
+X_i \longmapsto t_i X_{\sigma i}, \qquad Y_i \longmapsto t_i \delta_i Y_{\sigma i}.
+\end{equation}
+Using zero-mode Clifford generators $\gamma_i$ for $Y_i$ ($\gamma_i^2 = 1$) and the $SU(4)$ lift $\Gamma(T)$ of $T e_i = t_i e_{\sigma i}$ ($\det T = 1$), the spin lift $U = \Gamma(T)\prod_{i \in J}^{\nearrow} \gamma_i$ satisfies $R^2 = S^2 = -\gamma_{1234}$, $R^4 = 1$, $SR = R^{-1}S$ on the left and $R^3 = S^2 = 1$, $SRS^{-1} = R^{-1}$ on the right (checked on both $16$-state Fock spaces in \texttt{check\_lift.py}). Bosonizing each complex fermion recovers \eqref{eq:lift} on all integral charges, and any relative sign on the half-integral spinor coset is absorbed by the central element $-1 \in \ker(\mathrm{Spin}(8) \to SO(8))$ without breaking the dicyclic relations. Thus \eqref{eq:lift} factors through genuine homomorphisms to $\mathrm{Spin}(8)_L \times \mathrm{Spin}(8)_R$.
 
-\bibitem{Tartaglia2026DaiFreed}
-M.~Tartaglia,
-``Modular invariance and Dai-Freed anomalies of Type II asymmetric orbifolds,''
-arXiv:2612.19257 [hep-th] (2026).
+On the physical RNS fermions, take the original $SU(4)$ spin lifts of \cite{FLT26} (\S5):
+\[
+\rho_L(r) = \operatorname{diag}(1,1,i,-i), \quad \rho_L(s) = (-I_2) \oplus J, \quad \rho_R(r) = D \oplus D, \quad \rho_R(s) = F \oplus F,
+\]
+with $\omega = e^{2\pi i/3}$, $D = \operatorname{diag}(\omega,\omega^{-1})$, $F = \bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, $J = \bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$. Their exterior squares match the $6$-dimensional point rotations, neither image contains $-I_4$, their kernels $\langle r^4 \rangle$ and $\langle r^3 \rangle$ intersect trivially (faithful combined action; split spin extensions), every one of the $216$ commuting pairs fixes a nonzero supercharge ($\langle r \rangle$ fixes two left supercharges; $\langle r^u s \rangle$ fixes the right vector $(\omega^u, 1, 0, 0)$), and no global supercharge survives.
 
-\bibitem{DaiFreed1994}
-X.~Dai and D.~S.~Freed,
-``$\eta$-invariants and determinant lines,''
-\emph{J.~Math.~Phys.}\ \textbf{35} (1994), 5155--5194.
+For cyclic level matching of each $g \in G$ of order $N$, conjugating the enhanced current element into a Cartan torus yields chiral weight shift $N\|v\|^2/2 \pmod 1$ for both the $8$ auxiliary real fermions ($D_4$) and the $6$ physical RNS fermions, while the base circle and $A_1$ bosons are conjugate to null shifts and contribute $0$:
 
-\bibitem{Witten1985Global}
-E.~Witten,
-``Global gravitational anomalies,''
-\emph{Commun.~Math.~Phys.}\ \textbf{100} (1985), 197--229.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Nonidentity image & $n$ & $\|v_{D_4}\|^2$ & $\|v_{\mathrm{RNS}}\|^2$ & $n(\|v_{D_4}\|^2 + \|v_{\mathrm{RNS}}\|^2)/2$ \\
+\midrule
+Left, noncentral quaternion & $4$ & $3/8$ & $1/8$ & $1$ \\
+Left, central quaternion $-1$ & $2$ & $1/2$ & $1/2$ & $1$ \\
+Right, transposition & $2$ & $1/2$ & $1/2$ & $1$ \\
+Right, three-cycle & $3$ & $2/9$ & $4/9$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\bibitem{FreedHopkins2021}
-D.~S.~Freed and M.~J.~Hopkins,
-``Reflection positivity and invertible topological phases,''
-\emph{Geom.~Topol.}\ \textbf{25} (2021), 1165--1330.
+Since $n \mid N$ in every case (and any central sign choice on an order-$3$ right image only occurs for preimages of even order $N$), all $24$ cyclic level-matching conditions hold (verified in \texttt{check\_lift.py}).
 
-\bibitem{APS1975II}
-M.~F.~Atiyah, V.~K.~Patodi, and I.~M.~Singer,
-``Spectral asymmetry and Riemannian geometry.~II,''
-\emph{Math.~Proc.~Cambridge Philos.~Soc.}\ \textbf{78} (1975), 405--432.
+\section{Total Anomaly Phase on $S^3 / Q_8$ and Cohomological Identification}
 
-\bibitem{Gilkey1984}
-P.~B.~Gilkey,
-``The eta invariant and secondary characteristic classes of locally flat bundles,''
-in \emph{Algebraic and Differential Topology---Global Differential Geometry},
-Teubner-Texte Math.\ \textbf{70}, Teubner, Leipzig (1984), 49--87.
+A chiral $\mathrm{Spin}(n)$ current algebra at level $1$ ($n \in \{6,8\}$) carries anomaly class $\lambda = p_1/2$ with no extra flat pure-gauge term since $B\mathrm{Spin}(n)$ is $3$-connected and $\Omega_3^{\mathrm{Spin}}(\mathrm{pt}) = 0$. The $D_4$ and physical RNS chiral levels add with the same chirality sign, and on $X = S^3/K$ ($K = Q_8 = \langle r^3, s \rangle \le G$, defining $SU(2)$ embedding $\kappa$), Gilkey's spherical-space-form reduced $\eta$-formula gives
+\[
+A(V) = \frac{1}{16} \sum_{h \in K \setminus \{1\}} \frac{\operatorname{tr}_V(h) - \dim V}{\det(1 - \kappa(h))},
+\]
+with denominator $4$ at $h = r^6$ and $2$ at the six order-$4$ elements:
+\begin{itemize}
+\item \textbf{Left $D_4$ bosons} (regular real representation of $Q_8$, dim $8$): $A(D_{4,L}) = (-8/4 - 6 \cdot 8/2)/16 = -13/8$.
+\item \textbf{Left physical RNS fermions} ($2\mathbf{1} \oplus \kappa_{\mathbb{R}}$, dim $6$): $A(\theta_L) = (-8/4 - 6 \cdot 4/2)/16 = -7/8$.
+\item \textbf{Right $D_4$ bosons and right RNS fermions} (each factors through $y$ with $4$ sign lines): $A(D_{4,R}) = A(\theta_R) = (-4 \cdot 8/2)/16 = -1$.
+\item \textbf{Base circle and $A_1$ bosons:} $0$ by Section~2.
+\end{itemize}
+Subtracting right from left gives
+\[
+A(X) = \Big(-\frac{13}{8} - \frac{7}{8}\Big) - (-1 - 1) = -\frac{1}{2} \equiv \frac{1}{2} \pmod{1},
+\qquad
+\exp(2\pi i A(X)) = -1.
+\]
 
-\bibitem{DijkgraafWitten1990}
-R.~Dijkgraaf and E.~Witten,
-``Topological gauge theories and group cohomology,''
-\emph{Commun.~Math.~Phys.}\ \textbf{129} (1990), 393--429.
+Independently, in $H^4(BK; \mathbb{Z}) = \mathbb{Z}/8$ generated by $u = c_2(\kappa)$, $D_{4,L}|_K = \mathbf{1} \oplus \operatorname{Ad}\kappa \oplus \kappa_{\mathbb{R}}$ and $\theta_L|_K = 2\mathbf{1} \oplus \kappa_{\mathbb{R}}$ yield $\lambda(D_{4,L}|_K) + \lambda(\theta_L|_K) = (-2u - u) + (-u) = -4u$ (exact order $2$), while the right-moving $4+4$ sign lines come from twice a class on $B\mathbb{Z}_2$ and sum to $0$. Moreover, twisting any spin lift by $-1 \in \ker(\mathrm{Spin}(n) \to SO(n))$ adds $2^2/2 = 2 \equiv 0 \pmod 2$ to $\lambda$, leaving the class invariant.
 
-\bibitem{JohnsonFreyd2021}
-T.~Johnson-Freyd,
-``Supersymmetry and the Suzuki chain,''
-\emph{Tunis.~J.~Math.}\ \textbf{3} (2021), 309--359.
+Define $\Phi(g,h,k) = \tfrac{1}{2} x(g) y(h) y(k) \pmod 1 \in H^3(G; \mathbb{R}/\mathbb{Z})$. Evaluating on the closed normalized bar $3$-cycle $[A|B|C] + [B|C|A] + [C|A|B]$ for $(A,B,C) = (r^3, r^6 s, r^9 s)$ gives $1/2$, so $\Phi|_K$ is the unique element of order $2$ in $H^3(K; \mathbb{R}/\mathbb{Z}) \cong \mathbb{Z}/8$ and agrees with the anomaly class on $K$. Both vanish on the Sylow $3$-subgroup $\langle r^4 \rangle$ (where $(1+1+4)/2 = 3 \equiv 0 \pmod 3$). Because $|G| = 24 = 8 \cdot 3$, restriction to $K$ and $\langle r^4 \rangle$ is jointly injective by transfer, proving that the total anomaly class on $BG$ is $\Phi$. All cyclic restrictions of $\Phi$ vanish by the Bockstein identity.
 
-\bibitem{Gannon1996}
-T.~Gannon,
-``U(1)$^m$ modular invariants, $N=2$ minimal models, and the quantum Hall effect,''
-\emph{Nucl.~Phys.~B}\ \textbf{491} (1997), 659--688.
+\section{Genus-2 Mapping-Torus Evaluation}
 
+On a genus-$2$ surface $\Sigma$ with symplectic basis $(a_1, b_1, a_2, b_2)$ and a third nonseparating curve $c$ disjoint from $a_1, a_2$ in homology class $[c] = [a_1] + [a_2]$, take the flat $G$-bundle with holonomies $(r^3, 1; s, 1)$ on $(a_1, b_1; a_2, b_2)$. The holonomies around $a_1, a_2, c$ all square to the central element $r^6 \in K$, so the mapping class $\varphi = T_c^2 T_{a_1}^{-2} T_{a_2}^{-2}$ fixes the flat bundle (since $[c]+[a_1]+[a_2] \equiv 0 \pmod 2$) and acts trivially on $H_1(\Sigma; \mathbb{Z}/2)$, preserving every surface spin structure. On $H_1(\Sigma; \mathbb{Z})$, $\varphi$ fixes $a_1, a_2$ and maps $b_1 \mapsto b_1 \pm 2a_2$, $b_2 \mapsto b_2 \pm 2a_1$. Lifting $y$ on $\Sigma$ to the integral $1$-cocycle $Y$ with $Y(a_2) = 1$ (other basis periods $0$) gives $\varphi^* Y - Y = \pm 2 b_1^*$, so under the Wang connecting map $\beta y \in H^2(M_\varphi; \mathbb{Z})$ is represented by $\pm b_1^*$ on the seam. Pairing with $x$ yields
+\[
+\langle x \smile y^2, [M_\varphi] \rangle = \langle x|_\Sigma \smile b_1^*, [\Sigma] \rangle = 1 \pmod 2,
+\]
+giving the mapping-torus anomaly phase $-1$. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{FLT26}
+B.~Fraiman, V.~Larotonda, and M.~Tartaglia, \emph{Non-abelian asymmetric orbifolds with vanishing one-loop vacuum energy}, arXiv:2607.15349 (2026).
+\bibitem{LMT26}
+V.~Larotonda, M.~Montero, and M.~Tartaglia, \emph{Asymmetric orbifolds with vanishing one-loop vacuum energy}, arXiv:2602.07113 (2026).
+\bibitem{Tar26}
+M.~Tartaglia, \emph{Modular invariance and Dai--Freed anomalies of Type II asymmetric orbifolds}, arXiv:2612.19257 (2026).
+\bibitem{DF94}
+X.~Dai and D.~S.~Freed, \emph{$\eta$-invariants and determinant lines}, J.\ Math.\ Phys.\ \textbf{35}(10), 5155--5194 (1994).
+\bibitem{Gil84}
+P.~B.~Gilkey, \emph{The eta invariant and secondary characteristic classes of locally flat bundles}, Teubner-Texte zur Mathematik \textbf{70}, 49--87 (1984).
 \end{thebibliography}
 
 \end{document}

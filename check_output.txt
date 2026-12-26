@@ -1,8 +1,4 @@
-=== PC-8320 Pure-Stdlib Exact Verification ===
-[PASS] Suite 2: Dic_24 group laws, II_{6,6} unimodular isometry & space-group action
-[PASS] Suite 3: Faithful SU(4)^2 supercharges, 216/216 torus cancellation & SUSY breaking
-[PASS] Suite 1: Universal pure-twist SU(4)->SO(6) & Gilkey reduced-eta cancellation
-[PASS] Suite 4: Ordinary cyclic level matching & cyclic 3-cocycle triviality (24/24)
-[PASS] Suite 5: Nontrivial H^3(Dic_24; U(1)) phase -1 on S^3/Q_8 & genus-2 Sp(4,Z) test
-[PASS] Suite 6: All 7 negative tamper controls detected and rejected
-=== ALL PC-8320 VERIFICATION SUITES PASSED (ANSWER: NO, COUNTEREXAMPLE Dic_24) ===
+A1 cocycle, D8 generators and H: OK
+Spin(8) relations on both 16-state Fock spaces: OK
+Q8 reduced contributions -13/8 -7/8 -1 -1 total -1/2
+24 cyclic checks, 216 commuting pairs, bar pairing and 3-cocycle: OK
